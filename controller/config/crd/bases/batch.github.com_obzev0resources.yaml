@@ -1,0 +1,94 @@
+apiVersion: apiextensions.k8s.io/v1
+kind: CustomResourceDefinition
+metadata:
+  annotations:
+    controller-gen.kubebuilder.io/version: v0.15.0
+  name: obzev0resources.batch.github.com
+spec:
+  group: batch.github.com
+  names:
+    kind: Obzev0Resource
+    listKind: Obzev0ResourceList
+    plural: obzev0resources
+    singular: obzev0resource
+  scope: Namespaced
+  versions:
+    - name: v1
+      schema:
+        openAPIV3Schema:
+          description: Obzev0Resource is the Schema for the obzev0resources API
+          type: object
+          properties:
+            apiVersion:
+              description: |-
+                APIVersion defines the versioned schema of this representation of an object.
+                Servers should convert recognized schemas to the latest internal value, and
+                may reject unrecognized values.
+              type: string
+            kind:
+              description: |-
+                Kind is a string value representing the REST resource this object represents.
+                Servers may infer this from the endpoint the client submits requests to.
+                Cannot be updated.
+                In CamelCase.
+              type: string
+            metadata:
+              type: object
+            spec:
+              description: Obzev0ResourceSpec defines the desired state of Obzev0Resource
+              type: object
+              properties:
+                latencySvcConfig:
+                  description: Configuration for latency service
+                  type: object
+                  properties:
+                    client:
+                      type: string
+                    enabled:
+                      type: boolean
+                    reqDelay:
+                      format: int32
+                      type: integer
+                    resDelay:
+                      format: int32
+                      type: integer
+                    server:
+                      type: string
+                packetManipulationSvcConfig:
+                  description: Configuration for packet manipulation service
+                  type: object
+                  properties:
+                    client:
+                      type: string
+                    corruptRate:
+                      type: string
+                    dropRate:
+                      type: string
+                    durationSeconds:
+                      format: int32
+                      type: integer
+                    enabled:
+                      type: boolean
+                    server:
+                      type: string
+                tcAnalyserSvcConfig:
+                  description: Configuration for TCP analyzer service
+                  type: object
+                  properties:
+                    enabled:
+                      type: boolean
+                    netIFace:
+                      type: string
+            status:
+              description: Obzev0ResourceStatus defines the observed state of Obzev0Resource
+              type: object
+              properties:
+                message:
+                  description: |-
+                    INSERT ADDITIONAL STATUS FIELD - define observed state of cluster
+                  type: string
+      served: true
+      storage: true
+      subresources:
+        status: {}
+
